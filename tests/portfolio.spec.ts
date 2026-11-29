@@ -133,24 +133,32 @@ test.describe("AI Engineering Universe Portfolio", () => {
     await expect(projectsSection.locator(".project-card")).toHaveCount(4);
   });
 
-  test("mobile navigation can open and close", async ({ page }) => {
-    await page.goto("/");
+  
+test("mobile navigation closes after selecting a section", async ({
+  page,
+}) => {
+  await page.goto("/");
 
-    const menuToggle = page.locator(".menu-toggle");
+  const menuToggle = page.locator(".menu-toggle");
 
-    if (await menuToggle.isVisible()) {
-      await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
+  // This interaction applies only to mobile navigation.
+  test.skip(!(await menuToggle.isVisible()), "Mobile viewport required");
 
-      await menuToggle.click();
+  await menuToggle.click();
 
-      await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
-      await expect(page.locator(".navigation-links")).toBeVisible();
+  await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
 
-      await page.keyboard.press("Escape");
+  const projectsLink = page.locator(
+    "#navigation-links a[href='#projects']",
+  );
 
-      await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
-    }
-  });
+  await expect(projectsLink).toBeVisible();
+  await projectsLink.click();
+
+  await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page).toHaveURL(/#projects$/);
+});
+
 
   test("page does not have horizontal overflow", async ({ page }) => {
     await page.goto("/");
@@ -179,4 +187,29 @@ test.describe("AI Engineering Universe Portfolio", () => {
     await expect(contactSection).toBeAttached();
     await expect(contactSection).toContainText(/let's build something/i);
   });
+});
+
+
+test("external links opening new tabs use safe rel attributes", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const externalLinks = page.locator('a[target="_blank"]');
+  const linkCount = await externalLinks.count();
+
+  expect(linkCount).toBeGreaterThan(0);
+
+  for (let index = 0; index < linkCount; index++) {
+    const link = externalLinks.nth(index);
+    const href = await link.getAttribute("href");
+    const rel = await link.getAttribute("rel");
+
+    expect(href).toMatch(/^https?:\/\//i);
+    const relValues = rel?.toLowerCase().split(/\s+/) ?? [];
+
+expect(
+  relValues.includes("noopener") || relValues.includes("noreferrer"),
+).toBe(true);
+  }
 });
