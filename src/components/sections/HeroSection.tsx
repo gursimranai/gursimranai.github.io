@@ -22,15 +22,15 @@ function HeroSection() {
           </h1>
 
           <h2 className="hero-role">
-            AI & Machine Learning
+            AI &amp; Machine Learning
             <span> Engineering Enthusiast</span>
           </h2>
 
           <p className="hero-description">
             Exploring the intersection of artificial intelligence,
-            machine learning and software engineering.
-            Building projects, experimenting with ideas and
-            turning curiosity into working systems.
+            machine learning and software engineering. Building
+            projects, experimenting with ideas and turning curiosity
+            into working systems.
           </p>
 
           <div className="hero-actions">
@@ -43,7 +43,7 @@ function HeroSection() {
               className="button-secondary"
               href="https://github.com/gursimranai"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               GitHub profile
               <span aria-hidden="true">↗</span>
@@ -54,9 +54,9 @@ function HeroSection() {
             <span>FOCUS AREAS</span>
             <div>
               <span>PYTHON</span>
-              <i />
+              <i aria-hidden="true" />
               <span>MACHINE LEARNING</span>
-              <i />
+              <i aria-hidden="true" />
               <span>GENAI</span>
             </div>
           </div>
@@ -85,18 +85,18 @@ function HeroSection() {
           </div>
 
           <div className="visual-coordinate">
-            30.0000° N / 75.0000° E
+            AI / ML / SOFTWARE ENGINEERING
           </div>
         </div>
       </div>
 
       <div className="hero-bottom container">
         <span>SCROLL TO EXPLORE</span>
-        <span className="scroll-line" />
+        <span className="scroll-line" aria-hidden="true" />
         <span>01 — INTRODUCTION</span>
       </div>
     </section>
-  )
+  );
 }
 
-export default HeroSection
+export default HeroSection;
