@@ -1,0 +1,77 @@
+
+.certifications-section {
+  position: relative;
+}
+
+.certifications-empty {
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px dashed var(--color-border-highlight);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(139 92 246 / 10%), transparent 55%),
+    var(--color-surface);
+  text-align: center;
+}
+
+.certifications-empty-icon {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgb(139 92 246 / 35%);
+  border-radius: 1.3rem;
+  background: rgb(139 92 246 / 10%);
+  color: var(--color-violet);
+  font-size: 2rem;
+}
+
+.certifications-overline {
+  color: var(--color-violet);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+}
+
+.certifications-empty h3 {
+  margin: 0.8rem 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.certifications-empty > p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.certifications-empty-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.certifications-empty-status span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-violet);
+  box-shadow: 0 0 12px rgb(139 92 246 / 55%);
+}
+
+.certifications-note {
+  margin: 1.2rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}

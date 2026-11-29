@@ -1,9 +1,15 @@
+
 const footerLinks = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Journey', href: '#journey' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Resume', href: '#resume' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Experiment Lab', href: '#lab' },
+  { label: 'Knowledge Archive', href: '#knowledge' },
+  { label: 'GitHub Projects', href: '#github' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -15,7 +21,7 @@ function Footer() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#home" className="footer-logo">
+            <a href="#home" className="footer-logo" aria-label="Back to home">
               GS<span>.</span>
             </a>
 
@@ -24,11 +30,15 @@ function Footer() {
               <br />
               Engineering possibilities.
             </p>
+
+            <span className="footer-location mono">
+              AI / ML / SOFTWARE ENGINEERING
+            </span>
           </div>
 
           <div className="footer-navigation">
             <span className="footer-heading mono">
-              EXPLORE
+              EXPLORE THE UNIVERSE
             </span>
 
             <nav aria-label="Footer navigation">
@@ -48,9 +58,9 @@ function Footer() {
             <a
               href="https://github.com/gursimranai"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
-              GitHub <span>↗</span>
+              GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -65,7 +75,7 @@ function Footer() {
           </a>
 
           <span className="footer-built">
-            DESIGNED & BUILT WITH PURPOSE
+            DESIGNED &amp; BUILT WITH PURPOSE
           </span>
         </div>
       </div>

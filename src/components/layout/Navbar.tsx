@@ -6,17 +6,14 @@ const navigationLinks = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Journey', href: '#journey' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'GitHub', href: '#github' },
+  { label: 'Lab', href: '#lab' },
   { label: 'Contact', href: '#contact' },
 ];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
@@ -67,10 +64,10 @@ function Navbar() {
           <a
             href="https://github.com/gursimranai"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="nav-github"
           >
-            GitHub Profile <span aria-hidden="true">↗</span>
+            GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
       </nav>

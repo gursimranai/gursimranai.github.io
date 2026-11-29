@@ -10,6 +10,10 @@ import ProjectsSection from './components/sections/ProjectsSection';
 import JourneySection from './components/sections/JourneySection';
 import SkillsSection from './components/sections/SkillsSection';
 import ExperienceSection from './components/sections/ExperienceSection';
+import ResumeSection from './components/sections/ResumeSection';
+import CertificationsSection from './components/sections/CertificationsSection';
+import ExperimentLabSection from './components/sections/ExperimentLabSection';
+import KnowledgeArchiveSection from './components/sections/KnowledgeArchiveSection';
 import GitHubSection from './components/sections/GitHubSection';
 import ContactSection from './components/sections/ContactSection';
 
@@ -25,6 +29,10 @@ function App() {
         <JourneySection />
         <SkillsSection />
         <ExperienceSection />
+        <ResumeSection />
+        <CertificationsSection />
+        <ExperimentLabSection />
+        <KnowledgeArchiveSection />
         <GitHubSection />
         <ContactSection />
       </main>
