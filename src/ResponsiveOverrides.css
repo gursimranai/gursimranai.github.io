@@ -245,6 +245,11 @@ video {
   .hero-bottom > span:last-child {
     text-align: right;
   }
+
+  .project-card-footer {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
 }
 
 /* =========================================
@@ -279,6 +284,44 @@ video {
 }
 
 /* =========================================
+   PROJECT REPOSITORY LINKS
+========================================= */
+
+.project-card-footer {
+  flex-wrap: wrap;
+}
+
+.project-repository-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-cyan);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    gap 180ms ease;
+}
+
+.project-repository-link span {
+  font-size: 1rem;
+  transition: transform 180ms ease;
+}
+
+.project-repository-link:hover {
+  color: var(--color-text-primary);
+  gap: 12px;
+}
+
+.project-repository-link:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
    KEYBOARD ACCESSIBILITY
 ========================================= */
 
@@ -286,9 +329,12 @@ video {
 .navigation-link:focus-visible,
 .nav-github:focus-visible,
 .hero-actions a:focus-visible,
-.brand:focus-visible {
+.brand:focus-visible,
+.project-repository-link:focus-visible,
+.text-link:focus-visible {
   outline: 2px solid var(--color-cyan);
   outline-offset: 4px;
+  border-radius: 4px;
 }
 
 /* =========================================
@@ -296,14 +342,18 @@ video {
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .menu-toggle span {
+  .menu-toggle span,
+  .project-repository-link,
+  .project-repository-link span {
     transition: none;
   }
 
   .hero-section,
   .hero-section *,
   .site-header,
-  .site-header * {
+  .site-header *,
+  .project-card,
+  .project-card * {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -68,9 +68,17 @@ function ProjectsSection() {
 
               <div className="project-card-footer">
                 <span>PROJECT {project.number}</span>
-                <span className="project-card-symbol" aria-hidden="true">
-                  ↗
-                </span>
+
+                <a
+                  className="project-repository-link"
+                  href={project.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
+                >
+                  View repository
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </article>
           ))}
@@ -85,7 +93,7 @@ function ProjectsSection() {
           <a
             href="https://github.com/gursimranai"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="text-link"
           >
             Explore GitHub <span aria-hidden="true">↗</span>

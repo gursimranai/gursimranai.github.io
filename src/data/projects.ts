@@ -1,8 +1,5 @@
 
-export type ProjectStatus =
-  | 'Built'
-  | 'Prototype'
-  | 'In Progress';
+export type ProjectStatus = 'Built' | 'Prototype' | 'In Progress';
 
 export interface Project {
   id: string;
@@ -13,6 +10,7 @@ export interface Project {
   status: ProjectStatus;
   technologies: string[];
   highlight: string;
+  repositoryUrl: string;
 }
 
 export const projects: Project[] = [
@@ -32,6 +30,7 @@ export const projects: Project[] = [
       'Visualisation',
     ],
     highlight: 'End-to-end data analysis workflow',
+    repositoryUrl: 'https://github.com/gursimranai/Aladdin-Analyst-AI',
   },
   {
     id: 'yolo-vision',
@@ -49,6 +48,7 @@ export const projects: Project[] = [
       'Streamlit',
     ],
     highlight: 'Object and face detection — not identity recognition',
+    repositoryUrl: 'https://github.com/gursimranai/YOLO-Face-Detection',
   },
   {
     id: 'movie-recommender',
@@ -66,6 +66,8 @@ export const projects: Project[] = [
       'TMDB',
     ],
     highlight: 'Content-based recommendation',
+    repositoryUrl:
+      'https://github.com/gursimranai/Content-Based-Movie-Recommendation-System',
   },
   {
     id: 'mazecraft',
@@ -73,7 +75,7 @@ export const projects: Project[] = [
     title: 'MazeCraft',
     category: 'ALGORITHMS / PROCEDURAL GENERATION',
     description:
-      'An exploration of procedural maze generation, terrain costs and pathfinding concepts, with an emphasis on reproducible experiments.',
+      'A Python-powered procedural maze generation and pathfinding project exploring graph algorithms, search strategies and route visualisation.',
     status: 'In Progress',
     technologies: [
       'Python',
@@ -82,5 +84,6 @@ export const projects: Project[] = [
       'Procedural Generation',
     ],
     highlight: 'Procedural environments and pathfinding',
+    repositoryUrl: 'https://github.com/gursimranai/MazeCraft',
   },
 ];
