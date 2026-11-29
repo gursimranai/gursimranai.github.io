@@ -1,0 +1,107 @@
+/* =========================================
+   GLOBAL ACCESSIBILITY
+   AI ENGINEERING UNIVERSE
+========================================= */
+
+/* Skip navigation link */
+
+.skip-to-content {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 99999;
+
+  padding: 12px 18px;
+
+  color: #06111e;
+  background: var(--color-cyan);
+
+  border-radius: 8px;
+
+  font-weight: 700;
+  text-decoration: none;
+
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
+
+/* Global keyboard focus visibility */
+
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+/* Avoid conflicting outlines on nested interactive elements */
+
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Text selection */
+
+::selection {
+  color: #06111e;
+  background: rgba(0, 207, 255, 0.65);
+}
+
+/* Anchor navigation */
+
+html {
+  scroll-padding-top: 100px;
+}
+
+/* Buttons should expose a clear disabled state */
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Make focus states visible on darker backgrounds */
+
+.github-error button:focus-visible,
+.github-profile-link:focus-visible,
+.contact-primary-button:focus-visible,
+.contact-secondary-button:focus-visible,
+.project-case-study-button:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -62,7 +62,10 @@ function ProjectsSection() {
                       className="project-card-image"
                       src={preview.src}
                       alt={preview.alt}
+                      width={800}
+                      height={450}
                       loading="lazy"
+                      decoding="async"
                       onError={(event) => {
                         event.currentTarget.style.display = "none";
                         event.currentTarget.parentElement?.classList.add(
@@ -86,6 +89,7 @@ function ProjectsSection() {
 
                       <span className="project-placeholder-orbit orbit-one" />
                       <span className="project-placeholder-orbit orbit-two" />
+
                       <span className="project-placeholder-core">
                         {project.number}
                       </span>

@@ -17,12 +17,19 @@ function Navbar() {
 
   return (
     <header className="site-header">
-      <nav className="navbar container" aria-label="Main navigation">
+      <nav
+        className="navbar container"
+        aria-label="Main navigation"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && menuOpen) {
+            closeMenu();
+          }
+        }}
+      >
         <a
           href="#home"
           className="brand"
           onClick={closeMenu}
-          aria-label="AI Engineering Universe home"
         >
           <span className="brand-mark">AI</span>
 

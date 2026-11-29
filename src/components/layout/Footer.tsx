@@ -24,7 +24,7 @@ function Footer() {
             <a
               href="#home"
               className="footer-logo"
-              aria-label="Back to home"
+              aria-label="GS home"
             >
               GS<span>.</span>
             </a>

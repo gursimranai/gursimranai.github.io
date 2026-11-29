@@ -1,6 +1,6 @@
-
 import './App.css';
 import './ResponsiveOverrides.css';
+import './Accessibility.css';
 
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -21,9 +21,13 @@ import ContactSection from './components/sections/ContactSection';
 function App() {
   return (
     <div className="app">
+      <a className="skip-to-content" href="#main-content">
+        Skip to main content
+      </a>
+
       <Navbar />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <AboutSection />
         <ProjectsSection />

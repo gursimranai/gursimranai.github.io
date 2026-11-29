@@ -1,5 +1,4 @@
-
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './GitHubSection.css';
 
 interface GitHubRepository {
@@ -16,18 +15,25 @@ interface GitHubRepository {
 
 type LoadStatus = 'loading' | 'success' | 'error';
 
-async function fetchRepositories(): Promise<GitHubRepository[]> {
+async function fetchRepositories(
+  signal: AbortSignal,
+): Promise<GitHubRepository[]> {
   const response = await fetch(
     'https://api.github.com/users/gursimranai/repos?sort=updated&per_page=100&type=owner',
+    { signal },
   );
 
   if (!response.ok) {
     throw new Error(`GitHub API returned ${response.status}`);
   }
 
-  const data: GitHubRepository[] = await response.json();
+  const data: unknown = await response.json();
 
-  return data
+  if (!Array.isArray(data)) {
+    throw new Error('GitHub API returned an unexpected response.');
+  }
+
+  return (data as GitHubRepository[])
     .filter((repository) => !repository.fork)
     .sort(
       (first, second) =>
@@ -40,42 +46,43 @@ async function fetchRepositories(): Promise<GitHubRepository[]> {
 function GitHubSection() {
   const [repositories, setRepositories] = useState<GitHubRepository[]>([]);
   const [status, setStatus] = useState<LoadStatus>('loading');
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
 
-    fetchRepositories()
-      .then((data) => {
-        if (!active) return;
+    async function loadRepositories() {
+      setStatus('loading');
+
+      try {
+        const data = await fetchRepositories(controller.signal);
+
+        if (controller.signal.aborted) {
+          return;
+        }
 
         setRepositories(data);
         setStatus('success');
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
+      } catch (error: unknown) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        if (error instanceof Error && error.name === 'AbortError') {
+          return;
+        }
 
         console.error('Unable to load GitHub repositories:', error);
         setStatus('error');
-      });
+      }
+    }
+
+    void loadRepositories();
 
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, []);
-
-  const handleRetry = useCallback(() => {
-    setStatus('loading');
-
-    fetchRepositories()
-      .then((data) => {
-        setRepositories(data);
-        setStatus('success');
-      })
-      .catch((error: unknown) => {
-        console.error('Unable to reload GitHub repositories:', error);
-        setStatus('error');
-      });
-  }, []);
+  }, [retryCount]);
 
   return (
     <section id="github" className="section github-section">
@@ -111,7 +118,7 @@ function GitHubSection() {
               <h3>Gursimran Singh</h3>
               <p className="mono">@gursimranai</p>
               <span>
-                AI & Machine Learning Engineering Enthusiast
+                AI &amp; Machine Learning Engineering Enthusiast
               </span>
             </div>
           </div>
@@ -119,7 +126,7 @@ function GitHubSection() {
           <a
             href="https://github.com/gursimranai"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="github-profile-link"
           >
             View GitHub Profile <span aria-hidden="true">↗</span>
@@ -129,13 +136,11 @@ function GitHubSection() {
         <div className="github-repositories-header">
           <h3>Recently Updated Repositories</h3>
 
-          <span className="mono">
-            PUBLIC REPOSITORIES
-          </span>
+          <span className="mono">PUBLIC REPOSITORIES</span>
         </div>
 
         {status === 'loading' && (
-          <div className="github-message" role="status">
+          <div className="github-message" role="status" aria-live="polite">
             <span className="github-loading-dot" />
             Fetching public repositories...
           </div>
@@ -144,19 +149,22 @@ function GitHubSection() {
         {status === 'error' && (
           <div className="github-message github-error" role="alert">
             <p>
-              GitHub repositories couldn't be loaded right now.
+              GitHub repositories couldn&apos;t be loaded right now.
               The GitHub API may be temporarily unavailable or
               rate-limited.
             </p>
 
-            <button type="button" onClick={handleRetry}>
+            <button
+              type="button"
+              onClick={() => setRetryCount((count) => count + 1)}
+            >
               Try again
             </button>
           </div>
         )}
 
         {status === 'success' && repositories.length === 0 && (
-          <div className="github-message">
+          <div className="github-message" role="status">
             No public repositories were returned by GitHub.
           </div>
         )}
@@ -177,7 +185,7 @@ function GitHubSection() {
                   <a
                     href={repository.html_url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     {repository.name}
                   </a>
@@ -215,7 +223,7 @@ function GitHubSection() {
           <a
             href="https://github.com/gursimranai?tab=repositories"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="text-link"
           >
             Explore all repositories <span aria-hidden="true">↗</span>

@@ -26,7 +26,7 @@ function ProjectCaseStudy({
             type="button"
             onClick={onBack}
           >
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true">â†</span>
             Back to all projects
           </button>
 
@@ -57,7 +57,7 @@ function ProjectCaseStudy({
             rel="noreferrer"
           >
             View source code
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">â†—</span>
           </a>
         </header>
 
@@ -78,7 +78,10 @@ function ProjectCaseStudy({
                     <img
                       src={item.src}
                       alt={item.alt}
+                      width={800}
+                      height={450}
                       loading="lazy"
+                      decoding="async"
                       onError={(event) => {
                         event.currentTarget.closest("figure")?.classList.add(
                           "case-study-image-missing",
@@ -190,7 +193,7 @@ function ProjectCaseStudy({
             type="button"
             onClick={onBack}
           >
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true">â†</span>
             Back to projects
           </button>
         </footer>
