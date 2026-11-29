@@ -1,0 +1,11 @@
+
+/* =========================================
+   AI ENGINEERING UNIVERSE
+   Application Styles
+========================================= */
+
+.app {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
