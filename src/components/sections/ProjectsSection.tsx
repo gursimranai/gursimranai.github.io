@@ -1,8 +1,10 @@
 
-import { useState } from 'react';
-import { projects } from '../../data/projects';
-import { getProjectCaseStudy } from '../../data/projectCaseStudies';
-import ProjectCaseStudy from './ProjectCaseStudy';
+import { useState } from "react";
+import { projects } from "../../data/projects";
+import { getProjectCaseStudy } from "../../data/projectCaseStudies";
+import { getProjectMedia } from "../../data/projectMedia";
+import ProjectCaseStudy from "./ProjectCaseStudy";
+import "./ProjectCardVisuals.css";
 
 function ProjectsSection() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
@@ -17,6 +19,16 @@ function ProjectsSection() {
     ? getProjectCaseStudy(selectedProject.id)
     : undefined;
 
+  if (selectedProject && selectedCaseStudy) {
+    return (
+      <ProjectCaseStudy
+        project={selectedProject}
+        caseStudy={selectedCaseStudy}
+        onBack={() => setSelectedProjectId(null)}
+      />
+    );
+  }
+
   return (
     <section id="projects" className="section projects-section">
       <div className="container">
@@ -27,114 +39,145 @@ function ProjectsSection() {
           </span>
 
           <h2 className="section-title">
-            Ideas turned into
-            <br />
-            <span className="gradient-text">
-              experiments and engineering.
-            </span>
+            Projects built through <span>experimentation.</span>
           </h2>
 
           <p className="section-description">
-            A growing collection of projects documenting what I
-            build, explore and learn.
+            A collection of practical projects exploring machine learning,
+            computer vision, data engineering and algorithmic problem-solving.
+            Each project reflects an evolving engineering journey.
           </p>
         </div>
 
-        {selectedProject && selectedCaseStudy ? (
-          <ProjectCaseStudy
-            project={selectedProject}
-            caseStudy={selectedCaseStudy}
-            onBack={() => setSelectedProjectId(null)}
-          />
-        ) : (
-          <>
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <article className="project-card" key={project.id}>
-                  <div className="project-card-top">
-                    <span className="project-number mono">
-                      / {project.number}
+        <div className="projects-grid">
+          {projects.map((project) => {
+            const media = getProjectMedia(project.id);
+            const preview = media[0];
+
+            return (
+              <article className="project-card" key={project.id}>
+                <div className="project-card-visual">
+                  {preview ? (
+                    <img
+                      className="project-card-image"
+                      src={preview.src}
+                      alt={preview.alt}
+                      loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                        event.currentTarget.parentElement?.classList.add(
+                          "project-card-visual-fallback",
+                        );
+                      }}
+                    />
+                  ) : (
+                    <div className="project-card-placeholder">
+                      <span className="project-placeholder-index">
+                        {project.number}
+                      </span>
+
+                      <span className="project-placeholder-title">
+                        {project.title}
+                      </span>
+
+                      <span className="project-placeholder-category">
+                        {project.category}
+                      </span>
+
+                      <span className="project-placeholder-orbit orbit-one" />
+                      <span className="project-placeholder-orbit orbit-two" />
+                      <span className="project-placeholder-core">
+                        {project.number}
+                      </span>
+                    </div>
+                  )}
+
+                  <span className="project-card-visual-label">
+                    {preview ? "PROJECT PREVIEW" : "ENGINEERING PROFILE"}
+                  </span>
+                </div>
+
+                <div className="project-card-content">
+                  <div className="project-card-meta">
+                    <span className="project-card-number">
+                      {project.number} / {project.category}
                     </span>
 
                     <span
                       className={`project-status status-${project.status
                         .toLowerCase()
-                        .replaceAll(' ', '-')}`}
+                        .replaceAll(" ", "-")}`}
                     >
-                      <span />
                       {project.status}
                     </span>
                   </div>
 
-                  <div className="project-card-content">
-                    <span className="project-category mono">
-                      {project.category}
-                    </span>
+                  <h3 className="project-card-title">{project.title}</h3>
 
-                    <h3>{project.title}</h3>
+                  <p className="project-card-description">
+                    {project.description}
+                  </p>
 
-                    <p className="project-description">
-                      {project.description}
-                    </p>
-                  </div>
+                  <p className="project-card-highlight">
+                    <span aria-hidden="true">↳</span>
+                    {project.highlight}
+                  </p>
 
-                  <div className="project-highlight">
-                    <span>KEY FOCUS</span>
-                    <p>{project.highlight}</p>
-                  </div>
-
-                  <div className="project-technologies">
+                  <div
+                    className="project-card-technologies"
+                    aria-label="Technologies used"
+                  >
                     {project.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
+                      <span className="project-tech-tag" key={technology}>
+                        {technology}
+                      </span>
                     ))}
                   </div>
 
-                  <div className="project-card-footer">
-                    <span>PROJECT {project.number}</span>
+                  <div className="project-card-actions">
+                    <button
+                      className="project-case-study-link"
+                      type="button"
+                      onClick={() => setSelectedProjectId(project.id)}
+                      disabled={!getProjectCaseStudy(project.id)}
+                    >
+                      Explore case study
+                      <span aria-hidden="true">↗</span>
+                    </button>
 
-                    <div className="project-card-actions">
-                      <button
-                        type="button"
-                        className="project-case-study-link"
-                        onClick={() => setSelectedProjectId(project.id)}
-                      >
-                        Case study
-                        <span aria-hidden="true">→</span>
-                      </button>
-
-                      <a
-                        className="project-repository-link"
-                        href={project.repositoryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
-                      >
-                        GitHub
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
+                    <a
+                      className="project-repository-link"
+                      href={project.repositoryUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} source code on GitHub`}
+                    >
+                      GitHub
+                      <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
-                </article>
-              ))}
-            </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
 
-            <div className="projects-footer">
-              <p>
-                More experiments, technical explorations and projects
-                will be added as the journey progresses.
-              </p>
+        <div className="projects-footer">
+          <p>
+            More experiments, learning projects and engineering work are
+            available on GitHub.
+          </p>
 
-              <a
-                href="https://github.com/gursimranai"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Explore GitHub <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </>
-        )}
+          <a
+            href="https://github.com/gursimranai?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+            className="projects-github-link"
+          >
+            Explore all repositories
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </section>
   );
