@@ -1,3 +1,4 @@
+
 const focusAreas = [
   {
     number: '01',
@@ -64,7 +65,9 @@ function AboutSection() {
             </p>
 
             <div className="about-education">
-              <span className="about-education-icon">⌘</span>
+              <span className="about-education-icon" aria-hidden="true">
+                ⌘
+              </span>
 
               <div>
                 <span className="about-education-label">
@@ -72,7 +75,7 @@ function AboutSection() {
                 </span>
                 <h3>B.Tech — Computer Science Engineering</h3>
                 <p>
-                  Artificial Intelligence & Machine Learning
+                  Artificial Intelligence &amp; Machine Learning
                   <br />
                   Chitkara University · Expected 2030
                 </p>
@@ -100,7 +103,9 @@ function AboutSection() {
                   <p>{area.description}</p>
                 </div>
 
-                <span className="focus-arrow">↗</span>
+                <span className="focus-arrow" aria-hidden="true">
+                  ↗
+                </span>
               </article>
             ))}
           </div>

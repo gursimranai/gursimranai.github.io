@@ -1,3 +1,4 @@
+
 import { skillGroups } from '../../data/skills';
 
 function SkillsSection() {
@@ -29,7 +30,7 @@ function SkillsSection() {
             <article className="skill-card" key={group.id}>
               <div className="skill-card-top">
                 <span className="skill-index mono">
-                  0{index + 1}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
 
                 <span className="skill-level">

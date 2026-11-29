@@ -1,3 +1,4 @@
+
 import { projects } from '../../data/projects';
 
 function ProjectsSection() {
@@ -26,10 +27,7 @@ function ProjectsSection() {
 
         <div className="projects-grid">
           {projects.map((project) => (
-            <article
-              className="project-card"
-              key={project.id}
-            >
+            <article className="project-card" key={project.id}>
               <div className="project-card-top">
                 <span className="project-number mono">
                   / {project.number}
@@ -64,15 +62,15 @@ function ProjectsSection() {
 
               <div className="project-technologies">
                 {project.technologies.map((technology) => (
-                  <span key={technology}>
-                    {technology}
-                  </span>
+                  <span key={technology}>{technology}</span>
                 ))}
               </div>
 
               <div className="project-card-footer">
                 <span>PROJECT {project.number}</span>
-                <span className="project-card-symbol">↗</span>
+                <span className="project-card-symbol" aria-hidden="true">
+                  ↗
+                </span>
               </div>
             </article>
           ))}
@@ -90,7 +88,7 @@ function ProjectsSection() {
             rel="noreferrer"
             className="text-link"
           >
-            Explore GitHub <span>↗</span>
+            Explore GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
