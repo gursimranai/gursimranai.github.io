@@ -1,3 +1,4 @@
+
 import './App.css';
 
 import Navbar from './components/layout/Navbar';
@@ -9,6 +10,7 @@ import ProjectsSection from './components/sections/ProjectsSection';
 import JourneySection from './components/sections/JourneySection';
 import SkillsSection from './components/sections/SkillsSection';
 import ExperienceSection from './components/sections/ExperienceSection';
+import GitHubSection from './components/sections/GitHubSection';
 import ContactSection from './components/sections/ContactSection';
 
 function App() {
@@ -23,6 +25,7 @@ function App() {
         <JourneySection />
         <SkillsSection />
         <ExperienceSection />
+        <GitHubSection />
         <ContactSection />
       </main>
 

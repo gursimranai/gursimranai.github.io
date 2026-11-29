@@ -1,18 +1,22 @@
 
-import { useState } from 'react'
+import { useState } from 'react';
 
 const navigationLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Journey', href: '#journey' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'GitHub', href: '#github' },
   { label: 'Contact', href: '#contact' },
-]
+];
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className="site-header">
@@ -66,12 +70,12 @@ function Navbar() {
             rel="noreferrer"
             className="nav-github"
           >
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub Profile <span aria-hidden="true">↗</span>
           </a>
         </div>
       </nav>
     </header>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
