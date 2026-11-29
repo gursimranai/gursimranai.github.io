@@ -6,7 +6,7 @@ const navigationLinks = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Journey', href: '#journey' },
-  { label: 'Lab', href: '#lab' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 

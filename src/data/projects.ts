@@ -1,3 +1,4 @@
+
 export type ProjectStatus =
   | 'Built'
   | 'Prototype'
@@ -56,7 +57,7 @@ export const projects: Project[] = [
     category: 'MACHINE LEARNING',
     description:
       'A content-based recommendation system that uses movie metadata and TF-IDF similarity to discover films with related characteristics.',
-    status: 'Built',
+    status: 'In Progress',
     technologies: [
       'Python',
       'Scikit-learn',

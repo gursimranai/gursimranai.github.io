@@ -21,7 +21,11 @@ function Footer() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#home" className="footer-logo" aria-label="Back to home">
+            <a
+              href="#home"
+              className="footer-logo"
+              aria-label="Back to home"
+            >
               GS<span>.</span>
             </a>
 

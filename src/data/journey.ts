@@ -1,3 +1,4 @@
+
 export interface JourneyItem {
   id: string;
   period: string;
