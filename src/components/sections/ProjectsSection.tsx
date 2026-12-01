@@ -1,10 +1,11 @@
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { projects } from "../../data/projects";
 import { getProjectCaseStudy } from "../../data/projectCaseStudies";
 import { getProjectMedia } from "../../data/projectMedia";
-import ProjectCaseStudy from "./ProjectCaseStudy";
 import "./ProjectCardVisuals.css";
+
+const ProjectCaseStudy = lazy(() => import("./ProjectCaseStudy"));
 
 function ProjectsSection() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
@@ -21,11 +22,19 @@ function ProjectsSection() {
 
   if (selectedProject && selectedCaseStudy) {
     return (
-      <ProjectCaseStudy
-        project={selectedProject}
-        caseStudy={selectedCaseStudy}
-        onBack={() => setSelectedProjectId(null)}
-      />
+      <Suspense
+        fallback={
+          <div className="section container" role="status">
+            Loading project case study...
+          </div>
+        }
+      >
+        <ProjectCaseStudy
+          project={selectedProject}
+          caseStudy={selectedCaseStudy}
+          onBack={() => setSelectedProjectId(null)}
+        />
+      </Suspense>
     );
   }
 

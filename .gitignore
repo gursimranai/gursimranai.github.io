@@ -30,3 +30,6 @@ dist-ssr
 
 # Visual audit artifacts
 /visual-audit/
+
+# Bundle analysis
+/bundle-report.html

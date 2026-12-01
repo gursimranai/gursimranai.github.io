@@ -1,5 +1,6 @@
 
 import react from '@vitejs/plugin-react';
+import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -7,5 +8,15 @@ export default defineConfig({
   devtools: {
     apply: 'serve',
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+    visualizer({
+      filename: 'bundle-report.html',
+      title: 'AI Engineering Universe — Bundle Analysis',
+      open: false,
+      gzipSize: true,
+      brotliSize: true,
+      template: 'treemap',
+    }),
+  ],
 });
