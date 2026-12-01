@@ -329,3 +329,71 @@
     transform: none;
   }
 }
+/* Phase 13.3 — Interaction polish */
+
+.project-card {
+  border-color: var(--border);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(0 207 255 / 25%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+}
+
+.project-card-image {
+  will-change: transform;
+}
+
+.project-card-actions a,
+.project-card-actions button,
+.projects-github-link {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.project-card-actions a:hover,
+.project-card-actions button:not(:disabled):hover,
+.projects-github-link:hover {
+  transform: translateY(-1px);
+}
+
+.project-card-actions a:active,
+.project-card-actions button:not(:disabled):active,
+.projects-github-link:active {
+  transform: translateY(0);
+}
+
+.project-card-actions button:disabled {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card-actions a,
+  .project-card-actions button,
+  .projects-github-link {
+    transition: none;
+  }
+
+  .project-card:hover,
+  .project-card-actions a:hover,
+  .project-card-actions button:hover,
+  .projects-github-link:hover,
+  .project-card-actions a:active,
+  .project-card-actions button:active,
+  .projects-github-link:active {
+    transform: none;
+  }
+
+  .project-card-image {
+    will-change: auto;
+  }
+}

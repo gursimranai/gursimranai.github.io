@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const navigationLinks = [
   { label: 'Home', href: '#home' },
@@ -12,8 +11,41 @@ const navigationLinks = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState('#home');
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const sections = navigationLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((section): section is Element => section !== null);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              a.boundingClientRect.top - b.boundingClientRect.top,
+          );
+
+        if (visibleSections.length > 0) {
+          setActiveLink(`#${visibleSections[0].target.id}`);
+        }
+      },
+      {
+        rootMargin: '-35% 0px -55% 0px',
+        threshold: 0,
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="site-header">
@@ -23,14 +55,11 @@ function Navbar() {
         onKeyDown={(event) => {
           if (event.key === 'Escape' && menuOpen) {
             closeMenu();
+            menuToggleRef.current?.focus();
           }
         }}
       >
-        <a
-          href="#home"
-          className="brand"
-          onClick={closeMenu}
-        >
+        <a href="#home" className="brand" onClick={closeMenu}>
           <span className="brand-mark">AI</span>
 
           <span className="brand-name">
@@ -40,6 +69,7 @@ function Navbar() {
         </a>
 
         <button
+          ref={menuToggleRef}
           className={`menu-toggle ${menuOpen ? 'is-open' : ''}`}
           type="button"
           aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
@@ -60,8 +90,9 @@ function Navbar() {
               key={link.label}
               href={link.href}
               className={`navigation-link ${
-                link.label === 'Home' ? 'active' : ''
+                activeLink === link.href ? 'active' : ''
               }`}
+              aria-current={activeLink === link.href ? 'location' : undefined}
               onClick={closeMenu}
             >
               {link.label}

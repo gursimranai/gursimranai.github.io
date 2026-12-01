@@ -2176,3 +2176,51 @@
     transform: none;
   }
 }
+
+/* =========================================
+   PHASE 13.3.4 — VISUAL CONSISTENCY
+========================================= */
+
+.brand-mark {
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-1px);
+  border-color: var(--color-cyan);
+}
+
+.navigation-link,
+.nav-github,
+.project-repository-link,
+.projects-github-link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navigation-link:active,
+.nav-github:active,
+.project-repository-link:active,
+.projects-github-link:active {
+  opacity: 0.85;
+}
+
+.project-card-actions a:focus-visible,
+.project-card-actions button:focus-visible,
+.projects-github-link:focus-visible,
+.project-repository-link:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark {
+    transition: none;
+  }
+
+  .brand:hover .brand-mark {
+    transform: none;
+  }
+}

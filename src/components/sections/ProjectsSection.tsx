@@ -1,4 +1,4 @@
-
+﻿
 import { lazy, Suspense, useState } from "react";
 import { projects } from "../../data/projects";
 import { getProjectCaseStudy } from "../../data/projectCaseStudies";

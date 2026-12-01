@@ -360,3 +360,30 @@ video {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   PHASE 13.3.3 — MOBILE TOUCH TARGET POLISH
+========================================= */
+
+@media (max-width: 900px) {
+  .navigation-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .nav-github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-card-actions a,
+  .project-card-actions button,
+  .projects-github-link {
+    min-height: 44px;
+  }
+}
