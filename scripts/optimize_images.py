@@ -8,6 +8,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCE_ASSETS = ROOT / "source-assets"
 PUBLIC = ROOT / "public"
 OUTPUT = PUBLIC / "optimized-assets"
 
@@ -18,8 +19,8 @@ WEBP_QUALITY = 82
 SUPPORTED_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 
 TARGETS = [
-    PUBLIC / "images",
-    PUBLIC / "social-preview.png",
+    SOURCE_ASSETS / "images",
+    SOURCE_ASSETS / "social-preview.png",
 ]
 
 
@@ -42,7 +43,7 @@ def get_targets() -> list[Path]:
 
 
 def optimize_image(source: Path) -> tuple[Path, int, int]:
-    relative_path = source.relative_to(PUBLIC)
+    relative_path = source.relative_to(SOURCE_ASSETS)
     output_path = OUTPUT / relative_path.with_suffix(".webp")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +57,9 @@ def optimize_image(source: Path) -> tuple[Path, int, int]:
         )
 
         if image.mode not in ("RGB", "RGBA"):
-            image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+            image = image.convert(
+                "RGBA" if "transparency" in image.info else "RGB"
+            )
 
         image.save(
             output_path,
@@ -77,6 +80,8 @@ def main() -> None:
 
     total_original = 0
     total_optimized = 0
+    successful = 0
+    failed = 0
 
     print("\n========== IMAGE OPTIMIZATION ==========\n")
 
@@ -84,6 +89,7 @@ def main() -> None:
         try:
             output, original_size, optimized_size = optimize_image(source)
 
+            successful += 1
             total_original += original_size
             total_optimized += optimized_size
 
@@ -101,11 +107,14 @@ def main() -> None:
             print("-" * 50)
 
         except Exception as error:
+            failed += 1
             print(f"FAILED: {source}")
             print(f"Reason: {error}")
 
     print("\n========== SUMMARY ==========")
-    print(f"Images processed: {len(files)}")
+    print(f"Images discovered: {len(files)}")
+    print(f"Successfully optimized: {successful}")
+    print(f"Failed: {failed}")
     print(f"Original total: {total_original / 1024 / 1024:.2f} MB")
     print(f"Optimized total: {total_optimized / 1024 / 1024:.2f} MB")
 
@@ -114,6 +123,9 @@ def main() -> None:
         print(f"Overall reduction: {reduction:.1f}%")
 
     print(f"\nOutput directory: {OUTPUT.relative_to(ROOT)}")
+
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
