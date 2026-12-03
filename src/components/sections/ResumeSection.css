@@ -139,3 +139,10 @@
     bottom: 1rem;
   }
 }
+
+/* Phase 15.1 — Resume card polish */
+.resume-card { transition: border-color 220ms ease, box-shadow 220ms ease; }
+.resume-card:hover { border-color: rgb(0 207 255 / 22%); box-shadow: 0 12px 32px rgb(0 0 0 / 12%); }
+.resume-status-dot { animation: resume-status-pulse 3s ease-in-out infinite; }
+@keyframes resume-status-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .resume-card, .resume-status-dot { transition: none; animation: none; } .resume-card:hover { box-shadow: none; } }
